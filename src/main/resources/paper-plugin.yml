@@ -1,0 +1,6 @@
+name: StarWavesCoin
+version: '1.0'
+main: org.ggunobo.starWavesCoin.StarWavesCoin
+api-version: '1.21'
+authors: [ GGunobo ]
+description: Star Wave 서버의 코인 시스템입니다
