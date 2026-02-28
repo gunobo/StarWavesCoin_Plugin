@@ -1,0 +1,1 @@
+# StarWavesCoin_Plugin
