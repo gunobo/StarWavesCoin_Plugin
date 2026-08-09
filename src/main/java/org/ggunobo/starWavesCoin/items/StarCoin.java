@@ -5,7 +5,7 @@ import java.util.List;
 
 public class StarCoin extends AbstractCoin {
     public StarCoin(JavaPlugin plugin) {
-        super(plugin, "star_coin", 103, CoinCategory.SPECIAL); // 리소스팩 CMD 3001번
+        super(plugin, "star_coin", 103, CoinCategory.EVENT); // 리소스팩 CMD 3001번
     }
     @Override public String getCoinName() {
         return "<gradient:#fbff00:#ff8800><bold>별 코인</bold></gradient>";
