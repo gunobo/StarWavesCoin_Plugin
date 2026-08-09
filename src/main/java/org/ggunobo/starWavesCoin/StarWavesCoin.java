@@ -61,9 +61,15 @@ public class StarWavesCoin extends JavaPlugin implements Listener, BasicCommand 
 
         try {
             int amount = Integer.parseInt(args[2]);
-            target.getInventory().addItem(coin.create(amount));
-            sender.sendMessage(Component.text("✅ " + target.getName() + "에게 " + coin.getCoinName() + " " + amount + "개를 지급했습니다.")
-                    .color(NamedTextColor.GREEN));
+            ItemStack coinItem = coin.create(amount);
+            target.getInventory().addItem(coinItem);
+
+            Component coinName = coinItem.getItemMeta().displayName();
+            if (coinName == null) coinName = Component.text(coin.getCoinName());
+
+            sender.sendMessage(Component.text("✅ " + target.getName() + "에게 ").color(NamedTextColor.GREEN)
+                    .append(coinName)
+                    .append(Component.text(" " + amount + "개를 지급했습니다.").color(NamedTextColor.GREEN)));
         } catch (NumberFormatException e) {
             sender.sendMessage(Component.text("❌ 수량은 숫자여야 합니다.").color(NamedTextColor.RED));
         }
